@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiruthika Venkatesan — Sr Product Manager Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#09090b;--s1:#111113;--s2:#18181b;--s3:#27272a;
+  --b1:rgba(255,255,255,0.05);--b2:rgba(255,255,255,0.09);--b3:rgba(255,255,255,0.16);
+  --t1:#fafafa;--t2:#a1a1aa;--t3:#52525b;
+  --orange:#ff6b00;--orange2:#e05a00;--orange3:rgba(255,107,0,0.1);
+  --green:#22c55e;--green2:rgba(34,197,94,0.1);
+  --blue:#3b82f6;--blue2:rgba(59,130,246,0.1);
+  --red:#ef4444;--amber:#f59e0b;
+  --serif:'Bebas Neue',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --body:'Plus Jakarta Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--t1);line-height:1.6;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:.85rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(9,9,11,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--b1)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:28px;height:28px;background:var(--orange);border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1rem;color:#09090b;letter-spacing:.02em}
+.logo-text{font-family:var(--mono);font-size:.62rem;color:var(--t3);letter-spacing:.05em}
+.nav-r{display:flex;align-items:center;gap:2rem}
+.nav-r a{font-family:var(--mono);font-size:.58rem;color:var(--t3);text-decoration:none;letter-spacing:.1em;text-transform:uppercase;transition:color .2s}
+.nav-r a:hover{color:var(--orange)}
+.nav-badge{font-family:var(--mono);font-size:.55rem;background:var(--orange3);color:var(--orange);border:1px solid rgba(255,107,0,.25);padding:3px 10px;border-radius:2px;letter-spacing:.07em}
+
+/* HERO */
+.hero{min-height:100vh;padding:9rem 3rem 5rem;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;border-bottom:1px solid var(--b1)}
+.hero-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:800px;background:radial-gradient(ellipse,rgba(255,107,0,.06),transparent 60%);pointer-events:none}
+.eyebrow{font-family:var(--mono);font-size:.58rem;color:var(--orange);letter-spacing:.16em;text-transform:uppercase;margin-bottom:1.2rem;display:flex;align-items:center;gap:10px;animation:fadeUp .5s ease both}
+.eyebrow::before{content:'';width:20px;height:1px;background:var(--orange)}
+h1{font-family:var(--serif);font-size:clamp(4rem,7vw,6.5rem);line-height:.95;letter-spacing:.04em;margin-bottom:1.4rem;animation:fadeUp .5s .06s ease both}
+h1 .accent{color:var(--orange)}
+h1 .sm{font-size:clamp(2rem,4vw,3.2rem);display:block;color:var(--t2)}
+.hero-sub{font-size:.9rem;color:var(--t2);line-height:1.85;max-width:440px;margin-bottom:2.8rem;font-weight:300;animation:fadeUp .5s .12s ease both}
+.ctas{display:flex;gap:.8rem;animation:fadeUp .5s .18s ease both}
+.cta-p{padding:.72rem 1.8rem;background:var(--orange);color:#09090b;font-size:.84rem;font-weight:700;text-decoration:none;border-radius:3px;border:none;cursor:pointer;font-family:var(--body);transition:background .2s;letter-spacing:.02em}
+.cta-p:hover{background:var(--orange2)}
+.cta-g{padding:.72rem 1.8rem;border:1px solid var(--b3);color:var(--t1);font-size:.84rem;text-decoration:none;border-radius:3px;transition:all .2s}
+.cta-g:hover{border-color:var(--orange);color:var(--orange);background:var(--orange3)}
+
+/* MERCHANT DASHBOARD MOCKUP */
+.dash-card{background:var(--s1);border:1px solid var(--b2);border-radius:8px;overflow:hidden;animation:fadeUp .5s .08s ease both;box-shadow:0 40px 80px rgba(0,0,0,.7)}
+.dc-bar{background:var(--s2);padding:.65rem 1rem;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--b1)}
+.dc-dots{display:flex;gap:5px}
+.dc-dot{width:9px;height:9px;border-radius:50%}
+.dc-title{font-family:var(--mono);font-size:.54rem;color:var(--t3);flex:1;text-align:center;letter-spacing:.06em}
+.dc-live{font-family:var(--mono);font-size:.52rem;color:var(--green);display:flex;align-items:center;gap:4px}
+.dc-live::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--green);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.dc-body{padding:1.1rem}
+.vert-pills{display:flex;gap:5px;margin-bottom:.9rem;flex-wrap:wrap}
+.vpill{font-family:var(--mono);font-size:.48rem;padding:3px 8px;border-radius:100px;border:1px solid var(--b2);color:var(--t3);cursor:default;transition:all .3s}
+.vpill.on{border-color:rgba(255,107,0,.4);background:var(--orange3);color:var(--orange)}
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:.9rem}
+.kpi-box{background:var(--s2);border:1px solid var(--b1);border-radius:3px;padding:.55rem;text-align:center}
+.kpi-v{font-family:var(--serif);font-size:1.1rem;color:var(--orange);display:block;line-height:1}
+.kpi-l{font-family:var(--mono);font-size:.43rem;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.dc-chart{position:relative;height:90px;margin-bottom:.9rem}
+.offer-feed{display:flex;flex-direction:column;gap:3px}
+.offer-row{display:flex;align-items:center;gap:7px;padding:4px 6px;background:var(--s2);border-radius:2px;font-family:var(--mono);font-size:.5rem}
+.offer-vert{font-size:.44rem;padding:2px 5px;border-radius:100px;font-weight:500;flex-shrink:0}
+.ov-groc{background:rgba(34,197,94,.15);color:var(--green)}
+.ov-cpg{background:rgba(59,130,246,.15);color:var(--blue)}
+.ov-rest{background:rgba(255,107,0,.15);color:var(--orange)}
+.offer-name{flex:1;color:var(--t1)}
+.offer-rate{color:var(--green);font-weight:500}
+
+/* TICKER */
+.ticker{background:var(--s1);border-bottom:1px solid var(--b1);padding:.5rem 0;overflow:hidden;position:relative}
+.ticker::before,.ticker::after{content:'';position:absolute;top:0;width:80px;height:100%;z-index:1}
+.ticker::before{left:0;background:linear-gradient(90deg,var(--s1),transparent)}
+.ticker::after{right:0;background:linear-gradient(-90deg,var(--s1),transparent)}
+.ticker-inner{display:flex;gap:2.5rem;white-space:nowrap;animation:tick 28s linear infinite}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ti{font-family:var(--mono);font-size:.55rem;color:var(--t3);display:flex;align-items:center;gap:7px}
+.ti .up{color:var(--orange)}.ti .dn{color:var(--red)}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--b1)}
+.sbox{padding:2.5rem 2rem;text-align:center;border-right:1px solid var(--b1);position:relative;overflow:hidden;transition:background .3s}
+.sbox:last-child{border-right:none}
+.sbox:hover{background:var(--s1)}
+.snum{font-family:var(--serif);font-size:3.5rem;color:var(--orange);line-height:1;display:block;letter-spacing:.04em}
+.ssuf{font-family:var(--serif);font-size:2.2rem;color:var(--orange);letter-spacing:.04em}
+.slbl{font-family:var(--mono);font-size:.52rem;color:var(--t3);text-transform:uppercase;letter-spacing:.1em;margin-top:8px;line-height:1.6}
+
+/* SECTIONS */
+.pad{padding:5rem 3rem;position:relative}
+.sec-ey{font-family:var(--mono);font-size:.56rem;color:var(--orange);letter-spacing:.18em;text-transform:uppercase;margin-bottom:.6rem}
+h2{font-family:var(--serif);font-size:clamp(2.8rem,5vw,4.5rem);font-weight:400;line-height:.95;letter-spacing:.04em;margin-bottom:2.5rem}
+h2 .accent{color:var(--orange)}
+
+/* CASE STUDIES */
+.work-bg{background:var(--s1);border-top:1px solid var(--b1);border-bottom:1px solid var(--b1)}
+.tabs{display:flex;border-bottom:1px solid var(--b2);margin-bottom:3rem;overflow-x:auto}
+.tab{font-family:var(--mono);font-size:.56rem;padding:.8rem 1.3rem;color:var(--t3);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;text-transform:uppercase;letter-spacing:.07em;white-space:nowrap;transition:all .2s}
+.tab.on{color:var(--orange);border-bottom-color:var(--orange)}
+.tab:hover{color:var(--t1)}
+.panel{display:none}
+.panel.on{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+.pnum{font-family:var(--mono);font-size:.52rem;color:var(--t3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem}
+.ptitle{font-family:var(--serif);font-size:clamp(1.6rem,2.5vw,2.2rem);font-weight:400;line-height:1;margin-bottom:.9rem;letter-spacing:.04em}
+.ptitle .accent{color:var(--orange)}
+.pctx{border-left:2px solid var(--orange);padding:.75rem 1rem;background:var(--orange3);border-radius:0 3px 3px 0;font-size:.79rem;color:rgba(250,250,250,.7);line-height:1.65;margin-bottom:1rem;font-style:italic}
+.pdesc{font-size:.81rem;color:var(--t2);line-height:1.8;margin-bottom:1.2rem;font-weight:300}
+.ptags{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:1.4rem}
+.ptag{font-family:var(--mono);font-size:.5rem;padding:3px 7px;border:1px solid var(--b2);color:var(--t3);border-radius:2px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.kpi{background:var(--s2);border:1px solid var(--b1);border-radius:3px;padding:.85rem;text-align:center;transition:border-color .2s}
+.kpi:hover{border-color:rgba(255,107,0,.3)}
+.kv{font-family:var(--serif);font-size:1.4rem;color:var(--orange);display:block;line-height:1;letter-spacing:.04em}
+.kl{font-family:var(--mono);font-size:.46rem;color:var(--t3);text-transform:uppercase;letter-spacing:.07em;margin-top:4px}
+.cbox{background:var(--s2);border:1px solid var(--b1);border-radius:4px;padding:1.1rem}
+.cttl{font-family:var(--mono);font-size:.5rem;color:var(--t3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.6rem}
+.cleg{display:flex;gap:10px;margin-bottom:7px;font-family:var(--mono);font-size:.49rem;color:var(--t3)}
+.ld{width:7px;height:7px;border-radius:1px;display:inline-block;margin-right:3px;vertical-align:middle}
+
+/* SKILLS */
+.sk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.sk-card{background:var(--s1);border:1px solid var(--b1);border-radius:3px;padding:1.2rem;transition:all .4s;opacity:0;transform:translateY(10px)}
+.sk-card.vis{opacity:1;transform:translateY(0)}
+.sk-card:hover{border-color:rgba(255,107,0,.2);background:var(--s2)}
+.sk-lbl{font-family:var(--mono);font-size:.51rem;color:var(--orange);letter-spacing:.1em;text-transform:uppercase;padding-bottom:.6rem;border-bottom:1px solid var(--b1);margin-bottom:.7rem}
+.sk-tags{display:flex;flex-wrap:wrap;gap:.28rem}
+.sk-t{font-size:.72rem;color:var(--t2);background:var(--s2);border:1px solid var(--b1);padding:3px 7px;border-radius:2px;font-weight:300;transition:all .2s}
+.sk-t:hover{background:var(--orange3);border-color:rgba(255,107,0,.25);color:var(--orange)}
+
+/* CONTACT */
+.contact{background:var(--s1);border-top:1px solid var(--b1);padding:5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.crow{display:flex;align-items:center;justify-content:space-between;padding:.8rem 1.1rem;border:1px solid var(--b2);color:var(--t1);text-decoration:none;font-size:.83rem;border-radius:3px;transition:all .2s;margin-bottom:.6rem}
+.crow:hover{border-color:var(--orange);color:var(--orange);background:var(--orange3)}
+.ctag{font-family:var(--mono);font-size:.5rem;color:var(--t3);letter-spacing:.08em;text-transform:uppercase}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){nav{padding:.8rem 1.5rem}.nav-r a{display:none}.hero{grid-template-columns:1fr;padding:7rem 1.5rem 3rem;gap:2.5rem}.stats{grid-template-columns:1fr 1fr}.pad,.contact{padding:3.5rem 1.5rem}.panel.on{grid-template-columns:1fr}.sk-grid{grid-template-columns:1fr 1fr}.contact{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <div class="logo-mark">KV</div>
+    <div class="logo-text">sr product manager</div>
+  </div>
+  <div class="nav-r">
+    <a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    <span class="nav-badge">San Francisco</span>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div style="position:relative;z-index:1">
+    <div class="eyebrow">Sr. Product Manager — Marketplace · Merchant Growth · Two-Sided Platforms</div>
+    <h1>BUILDING<br>PLATFORMS<br><span class="accent">MERCHANTS</span><br><span class="sm">DEPEND ON.</span></h1>
+    <p class="hero-sub">5+ years developing and executing product vision, strategy, and roadmap for marketplace platforms across Grocery, Retail, CPG, and restaurant verticals — designing scalable offers, incentives, and promotions that drive engagement, conversion, and retention at scale.</p>
+    <div class="ctas">
+      <button class="cta-p" onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})">See case studies →</button>
+      <a href="#contact" class="cta-g">Get in touch</a>
+    </div>
+  </div>
+
+  <!-- MERCHANT OFFER DASHBOARD -->
+  <div class="dash-card">
+    <div class="dc-bar">
+      <div class="dc-dots"><div class="dc-dot" style="background:#ef4444"></div><div class="dc-dot" style="background:#f59e0b"></div><div class="dc-dot" style="background:#22c55e"></div></div>
+      <span class="dc-title">merchant-offers-platform / live</span>
+      <span class="dc-live">live</span>
+    </div>
+    <div class="dc-body">
+      <div class="vert-pills">
+        <span class="vpill on">Grocery</span>
+        <span class="vpill">Retail</span>
+        <span class="vpill">CPG</span>
+        <span class="vpill">Restaurant</span>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi-box"><span class="kpi-v" id="v1">0%</span><span class="kpi-l">Conversion</span></div>
+        <div class="kpi-box"><span class="kpi-v" id="v2">0%</span><span class="kpi-l">Redemption</span></div>
+        <div class="kpi-box"><span class="kpi-v" id="v3">0%</span><span class="kpi-l">Retention</span></div>
+      </div>
+      <div class="dc-chart"><canvas id="heroC"></canvas></div>
+      <div class="offer-feed">
+        <div class="offer-row"><span class="offer-vert ov-groc">GROCERY</span><span class="offer-name">20% off fresh produce</span><span class="offer-rate">68% redeem</span></div>
+        <div class="offer-row"><span class="offer-vert ov-cpg">CPG</span><span class="offer-name">Bundle deal — 3 for 2</span><span class="offer-rate">54% redeem</span></div>
+        <div class="offer-row"><span class="offer-vert ov-rest">RESTAURANT</span><span class="offer-name">Free delivery over $25</span><span class="offer-rate">71% redeem</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker"><div class="ticker-inner" id="tk"></div></div>
+
+<div class="stats">
+  <div class="sbox"><span class="counter snum" data-t="44">0</span><span class="ssuf">%</span><div class="slbl">Offer redemption<br>improvement</div></div>
+  <div class="sbox"><span class="counter snum" data-t="38">0</span><span class="ssuf">%</span><div class="slbl">Marketplace conversion<br>lift</div></div>
+  <div class="sbox"><span class="counter snum" data-t="41">0</span><span class="ssuf">%</span><div class="slbl">Merchant acquisition<br>growth</div></div>
+  <div class="sbox"><span class="counter snum" data-t="5">0</span><span class="ssuf">d</span><div class="slbl">New vertical onboard<br>9 weeks → 5 days</div></div>
+</div>
+
+<section class="work-bg pad" id="work">
+  <div class="sec-ey">Case studies</div>
+  <h2>MERCHANTS SERVED.<br><span class="accent">RESULTS SHIPPED.</span></h2>
+  <div class="tabs">
+    <div class="tab on" onclick="sw(0,this)">Grocery & Retail Offers</div>
+    <div class="tab" onclick="sw(1,this)">CPG & Restaurant</div>
+    <div class="tab" onclick="sw(2,this)">Production Debug</div>
+    <div class="tab" onclick="sw(3,this)">Merchant Growth</div>
+  </div>
+
+  <div class="panel on" id="p0">
+    <div>
+      <div class="pnum">01 — Grocery & Retail · Enterprise · 2021–2024</div>
+      <div class="ptitle">SCALABLE OFFER<br>PLATFORM FOR <span class="accent">GROCERY</span><br>& RETAIL</div>
+      <div class="pctx">Grocery and Retail merchants had no scalable offer configuration — each promotion required custom engineering work. Time-to-launch for a new vertical was 9 weeks. Merchants were churning to competitors with faster tooling.</div>
+      <div class="pdesc">Identified and synthesized pain points with key Grocery and Retail merchants. Designed scalable functionality for offers, promotions, and incentives across different business models. Drove cross-functional teams of engineering, analytics, and Ops with clear quantitative goals and A/B testing frameworks.</div>
+      <div class="ptags"><span class="ptag">Grocery</span><span class="ptag">Retail</span><span class="ptag">Offers</span><span class="ptag">Promotions</span><span class="ptag">Scalable</span><span class="ptag">A/B Testing</span></div>
+      <div class="kpis"><div class="kpi"><span class="kv">44%</span><span class="kl">Offer redemption</span></div><div class="kpi"><span class="kv">9wk→5d</span><span class="kl">Vertical launch</span></div><div class="kpi"><span class="kv">38%</span><span class="kl">Conversion lift</span></div></div>
+    </div>
+    <div class="cbox">
+      <div class="cttl">Merchant offer redemption rate — quarterly trend</div>
+      <div class="cleg"><span><span class="ld" style="background:var(--orange)"></span>Redemption %</span><span><span class="ld" style="background:var(--b3)"></span>Baseline</span></div>
+      <div style="position:relative;height:200px"><canvas id="c0"></canvas></div>
+    </div>
+  </div>
+
+  <div class="panel" id="p1">
+    <div>
+      <div class="pnum">02 — CPG & Restaurant · Multiple Verticals · 2021–2024</div>
+      <div class="ptitle">MULTI-VERTICAL<br><span class="accent">CPG & RESTAURANT</span><br>GROWTH</div>
+      <div class="pctx">CPG merchants needed bundling capabilities; restaurant operators needed faster offer configuration; Retail verticals needed SKU-level promotional controls. Three different pain points — one scalable platform solution.</div>
+      <div class="pdesc">Synthesized merchant pain points per vertical through user experience research. Designed scalable functionality addressing each vertical's specific needs within a unified platform. Set qualitative objectives and quantitative goals per vertical, ran experimentation, and measured impact systematically with data analytics.</div>
+      <div class="ptags"><span class="ptag">CPG</span><span class="ptag">Restaurant</span><span class="ptag">Verticals</span><span class="ptag">Business Models</span><span class="ptag">Experimentation</span><span class="ptag">Data Analytics</span></div>
+      <div class="kpis"><div class="kpi"><span class="kv">41%</span><span class="kl">Merchant growth</span></div><div class="kpi"><span class="kv">37%</span><span class="kl">Two-sided conversion</span></div><div class="kpi"><span class="kv">33%</span><span class="kl">Retention lift</span></div></div>
+    </div>
+    <div class="cbox">
+      <div class="cttl">Merchant retention by vertical — 6 months post-launch</div>
+      <div class="cleg"><span><span class="ld" style="background:var(--green)"></span>Grocery</span><span><span class="ld" style="background:var(--blue)"></span>CPG</span><span><span class="ld" style="background:var(--orange)"></span>Restaurant</span></div>
+      <div style="position:relative;height:200px"><canvas id="c1"></canvas></div>
+    </div>
+  </div>
+
+  <div class="panel" id="p2">
+    <div>
+      <div class="pnum">03 — Production Engineering · Platform · 2020–2024</div>
+      <div class="ptitle">DEBUGGING<br>PRODUCTION FAILURES<br><span class="accent">BEFORE MERCHANTS FEEL IT</span></div>
+      <div class="pctx">18% of merchant offer configurations were failing silently — no alerting, no visibility, no way to know until a merchant escalated. By then, conversion data was corrupted and the merchant was already frustrated.</div>
+      <div class="pdesc">Debugged the production service pipeline personally. Identified the data pipeline gap causing silent failures. Defined requirements for automated monitoring dashboards that gave engineering real-time visibility. Communicated the technical risk to leadership in a business impact framing — not an engineering briefing.</div>
+      <div class="ptags"><span class="ptag">Debugging</span><span class="ptag">Monitoring</span><span class="ptag">Production Services</span><span class="ptag">Data Science</span><span class="ptag">Software Engineering</span></div>
+      <div class="kpis"><div class="kpi"><span class="kv">82→99%</span><span class="kl">Config success</span></div><div class="kpi"><span class="kv">0</span><span class="kl">Silent failures</span></div><div class="kpi"><span class="kv">Team</span><span class="kl">Standard adopted</span></div></div>
+    </div>
+    <div class="cbox">
+      <div class="cttl">Merchant offer config success rate — before & after monitoring</div>
+      <div class="cleg"><span><span class="ld" style="background:var(--orange)"></span>Success rate %</span><span><span class="ld" style="background:var(--b3)"></span">Target</span></div>
+      <div style="position:relative;height:200px"><canvas id="c2"></canvas></div>
+    </div>
+  </div>
+
+  <div class="panel" id="p3">
+    <div>
+      <div class="pnum">04 — Merchant Acquisition · Growth Platform · 2020–2025</div>
+      <div class="ptitle">GROWING THE<br>TWO-SIDED<br><span class="accent">MARKETPLACE</span></div>
+      <div class="pctx">Merchant acquisition was manual and slow — no scalable onboarding funnel, no data-driven offer optimization, and no cross-vertical growth playbook. Each new merchant vertical took 9 weeks to launch.</div>
+      <div class="pdesc">Developed and executed product vision and roadmap for scalable merchant growth. Used A/B testing and experimentation to optimize offers, incentives, and promotions. Communicated product plans and results to internal partners and leadership teams. Built the cross-functional playbook that made new vertical launches predictable and fast.</div>
+      <div class="ptags"><span class="ptag">Merchant Growth</span><span class="ptag">Two-Sided</span><span class="ptag">Marketplace</span><span class="ptag">A/B Testing</span><span class="ptag">Roadmap</span><span class="ptag">KPIs</span></div>
+      <div class="kpis"><div class="kpi"><span class="kv">41%</span><span class="kl">Acquisition growth</span></div><div class="kpi"><span class="kv">29%</span><span class="kl">Promo redemption</span></div><div class="kpi"><span class="kv">9wk→5d</span><span class="kl">Launch time</span></div></div>
+    </div>
+    <div class="cbox">
+      <div class="cttl">Merchant acquisition — cumulative growth by vertical</div>
+      <div class="cleg"><span><span class="ld" style="background:var(--orange)"></span>Total merchants</span></div>
+      <div style="position:relative;height:200px"><canvas id="c3"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="skills" style="background:var(--bg);border-top:1px solid var(--b1)">
+  <div class="sec-ey">Technical expertise</div>
+  <h2>WHAT I BRING<br>TO THE <span class="accent">TEAM.</span></h2>
+  <div class="sk-grid">
+    <div class="sk-card" data-a><div class="sk-lbl">Marketplace & Merchants</div><div class="sk-tags"><span class="sk-t">Grocery</span><span class="sk-t">Retail</span><span class="sk-t">CPG</span><span class="sk-t">Restaurants</span><span class="sk-t">Merchants</span><span class="sk-t">Verticals</span><span class="sk-t">Business Models</span><span class="sk-t">Two-Sided</span></div></div>
+    <div class="sk-card" data-a><div class="sk-lbl">Offers & Growth</div><div class="sk-tags"><span class="sk-t">Offers</span><span class="sk-t">Incentives</span><span class="sk-t">Promotions</span><span class="sk-t">Engagement</span><span class="sk-t">Conversion</span><span class="sk-t">Retention</span><span class="sk-t">Acquisition</span><span class="sk-t">Product-Led Growth</span></div></div>
+    <div class="sk-card" data-a><div class="sk-lbl">Technical Skills</div><div class="sk-tags"><span class="sk-t">Software Engineering</span><span class="sk-t">Debugging</span><span class="sk-t">Monitoring</span><span class="sk-t">Production Services</span><span class="sk-t">Data Science</span><span class="sk-t">Data Analytics</span><span class="sk-t">SQL</span></div></div>
+    <div class="sk-card" data-a><div class="sk-lbl">Product Execution</div><div class="sk-tags"><span class="sk-t">Vision</span><span class="sk-t">Strategy</span><span class="sk-t">Roadmap</span><span class="sk-t">A/B Testing</span><span class="sk-t">Experimentation</span><span class="sk-t">KPIs</span><span class="sk-t">Metrics</span><span class="sk-t">Data-Driven</span></div></div>
+    <div class="sk-card" data-a><div class="sk-lbl">Research & UX</div><div class="sk-tags"><span class="sk-t">User Experience Research</span><span class="sk-t">Pain Points</span><span class="sk-t">Synthesize</span><span class="sk-t">Qualitative</span><span class="sk-t">Quantitative</span><span class="sk-t">Insights</span></div></div>
+    <div class="sk-card" data-a><div class="sk-lbl">Leadership</div><div class="sk-tags"><span class="sk-t">Cross-Functional</span><span class="sk-t">Engineering</span><span class="sk-t">Analytics</span><span class="sk-t">Ops</span><span class="sk-t">Stakeholders</span><span class="sk-t">Leadership Teams</span><span class="sk-t">Scalable</span></div></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div>
+    <div class="sec-ey" style="color:rgba(255,107,0,.3)">Get in touch</div>
+    <h2>READY TO<br>BUILD THE<br><span class="accent">NEXT VERTICAL.</span></h2>
+    <p style="color:var(--t2);font-size:.88rem;margin-top:1rem;font-weight:300;line-height:1.8">Based in San Francisco, CA. Authorized to work in the US without sponsorship.</p>
+  </div>
+  <div>
+    <a href="mailto:kiruthikavenkat2704@gmail.com" class="crow">kiruthikavenkat2704@gmail.com<span class="ctag">Email</span></a>
+    <a href="tel:+17208135590" class="crow">(+1) 720-813-5590<span class="ctag">Phone</span></a>
+    <div class="crow" style="cursor:default">University of Denver · MS IT · GPA 3.97<span class="ctag">Education</span></div>
+    <div class="crow" style="cursor:default">San Francisco, CA — Available immediately<span class="ctag">Location</span></div>
+  </div>
+</section>
+
+<script>
+function sw(i,el){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));document.getElementById('p'+i).classList.add('on');el.classList.add('on');}
+
+// Ticker
+const td=[{l:'Offer Redemption',v:'+44%'},{l:'Marketplace Conversion',v:'+38%'},{l:'Merchant Acquisition',v:'+41%'},{l:'Vertical Launch',v:'9wk→5d'},{l:'Config Success',v:'82→99%'},{l:'Merchant Retention',v:'+33%'},{l:'Two-Sided Conversion',v:'+37%'},{l:'Promo Redemption',v:'+29%'}];
+const tk=document.getElementById('tk');
+[...td,...td].forEach((it,i)=>{tk.innerHTML+=`<span class="ti">${it.l} <span class="up">${it.v}</span></span>`;if(i<td.length*2-1)tk.innerHTML+='<span style="color:var(--b3);font-family:var(--mono);font-size:.5rem;margin:0 .5rem">·</span>';});
+
+// Vertical pill cycling
+const pills = document.querySelectorAll('.vpill');
+let pi = 0;
+setInterval(()=>{
+  pills.forEach(p=>p.classList.remove('on'));
+  pi = (pi+1) % pills.length;
+  pills[pi].classList.add('on');
+}, 1800);
+
+window.addEventListener('load',()=>{
+  const dk={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#52525b',font:{size:10}}},y:{grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#52525b',font:{size:10}}}}};
+
+  // Hero chart
+  new Chart(document.getElementById('heroC'),{type:'line',data:{labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],datasets:[{data:[312,389,441,503,578,621,684],borderColor:'#ff6b00',backgroundColor:'rgba(255,107,0,0.07)',fill:true,tension:0.4,pointRadius:0},{data:[178,201,234,267,298,312,341],borderColor:'rgba(255,255,255,0.1)',fill:false,tension:0.4,pointRadius:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{display:false},y:{display:false}}}});
+
+  // c0 offer redemption
+  new Chart(document.getElementById('c0'),{type:'bar',data:{labels:['Q1 Base','Q2','Q3','Q4'],datasets:[{data:[28,35,42,51],backgroundColor:['rgba(255,107,0,.3)','rgba(255,107,0,.5)','rgba(255,107,0,.7)','rgba(255,107,0,.9)'],borderRadius:3}]},options:{...dk,scales:{...dk.scales,y:{...dk.scales.y,title:{display:true,text:'Redemption %',color:'#52525b',font:{size:10}}}}}});
+
+  // c1 retention by vertical
+  new Chart(document.getElementById('c1'),{type:'line',data:{labels:['M1','M2','M3','M4','M5','M6'],datasets:[{data:[61,66,71,76,80,84],borderColor:'#22c55e',fill:false,tension:0.4,pointRadius:2},{data:[58,62,67,71,76,79],borderColor:'#3b82f6',fill:false,tension:0.4,pointRadius:2},{data:[64,69,74,79,83,87],borderColor:'#ff6b00',fill:false,tension:0.4,pointRadius:2}]},options:{...dk}});
+
+  // c2 config success
+  new Chart(document.getElementById('c2'),{type:'line',data:{labels:['W1','W2','W3','W4','W5','W6','W7','W8'],datasets:[{data:[82,83,84,91,94,97,98,99.1],borderColor:'#ff6b00',backgroundColor:'rgba(255,107,0,0.07)',fill:true,tension:0.4,pointRadius:3,pointBackgroundColor:'#ff6b00'},{data:[99,99,99,99,99,99,99,99],borderColor:'rgba(255,255,255,0.15)',borderDash:[4,3],fill:false,pointRadius:0}]},options:{...dk,scales:{...dk.scales,y:{...dk.scales.y,min:78,max:102}}}});
+
+  // c3 merchant acquisition
+  new Chart(document.getElementById('c3'),{type:'bar',data:{labels:['Q1','Q2','Q3','Q4','Q5'],datasets:[{data:[840,1120,1580,2140,2890],backgroundColor:'rgba(255,107,0,0.5)',borderRadius:3}]},options:{...dk}});
+
+  // Counters
+  const obs=new IntersectionObserver(e=>{e.forEach(en=>{if(!en.isIntersecting)return;const t=parseInt(en.target.dataset.t);let c=0;const s=t/40;const iv=setInterval(()=>{c=Math.min(c+s,t);en.target.textContent=Math.round(c);if(c>=t)clearInterval(iv);},30);obs.unobserve(en.target);});},{threshold:.5});
+  document.querySelectorAll('.counter[data-t]').forEach(c=>obs.observe(c));
+
+  // Hero metrics
+  const an=(el,tgt,sfx='')=>{let c=0;const s=tgt/25;const iv=setInterval(()=>{c=Math.min(c+s,tgt);el.textContent=Math.round(c)+sfx;if(c>=tgt)clearInterval(iv);},50);};
+  setTimeout(()=>{an(document.getElementById('v1'),38,'%');an(document.getElementById('v2'),44,'%');an(document.getElementById('v3'),33,'%');},600);
+
+  // Skill cards
+  const ca=new IntersectionObserver(e=>{e.forEach((en,i)=>{if(en.isIntersecting)setTimeout(()=>en.target.classList.add('vis'),i*90);});},{threshold:.1});
+  document.querySelectorAll('[data-a]').forEach(el=>ca.observe(el));
+});
+</script>
+</body>
+</html>
